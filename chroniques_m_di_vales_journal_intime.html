@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniques Médiévales — Journal Intime</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cinzel Decorative"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', '"EB Garamond"', 'Georgia', 'serif'],
+            body: ['"EB Garamond"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            parchment: {
+              light: '#f5ebd6',
+              base: '#ead8b5',
+              warm: '#dfc494',
+              aged: '#cbb082',
+              dark: '#9e7c4f',
+            },
+            ink: {
+              primary: '#2c1e14',
+              secondary: '#523824',
+              muted: '#78573c',
+            },
+            wax: {
+              DEFAULT: '#8f1d24',
+              dark: '#631116',
+              light: '#b52a33',
+              gold: '#c69c38',
+            },
+            forest: {
+              DEFAULT: '#274231',
+              dark: '#182b20',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --parchment-light: #f5ebd6;
+      --parchment-mid: #e6d1a8;
+      --parchment-edge: #c7a672;
+      --ink-color: #2b1d13;
+      --wax-red: #8c1c23;
+      --gold-leaf: #c59b37;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+      color: var(--ink-color);
+      background-color: #19120c;
+      overflow-x: hidden;
+    }
+
+    /* Fond d'ambiance d'atelier nocturne / chambre médiévale */
+    .medieval-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(214, 152, 64, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(140, 28, 35, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, #2a1e14 0%, #17100a 100%);
+    }
+
+    /* Subtile lueur de bougie animée */
+    .candle-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 25%, rgba(247, 194, 107, 0.08), transparent 60%);
+      animation: candleFlicker 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes candleFlicker {
+      0% { opacity: 0.72; transform: scale(1); }
+      35% { opacity: 0.95; transform: scale(1.015); }
+      70% { opacity: 0.8; transform: scale(0.99); }
+      100% { opacity: 1; transform: scale(1.02); }
+    }
+
+    /* Parchemin vieilli multicouche avec grain organique et vignette */
+    .parchment-sheet {
+      position: relative;
+      background-color: var(--parchment-mid);
+      background-image:
+        radial-gradient(ellipse at center, rgba(250, 241, 221, 0.52) 0%, rgba(226, 200, 154, 0.25) 62%, rgba(154, 117, 68, 0.45) 100%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(120, 86, 46, 0.025) 0px,
+          rgba(120, 86, 46, 0.025) 1px,
+          transparent 1px,
+          transparent 28px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(110, 78, 42, 0.02) 0px,
+          rgba(110, 78, 42, 0.02) 1px,
+          transparent 1px,
+          transparent 36px
+        ),
+        radial-gradient(circle at 12% 18%, rgba(145, 102, 52, 0.14) 0%, transparent 24%),
+        radial-gradient(circle at 88% 82%, rgba(132, 89, 44, 0.16) 0%, transparent 28%),
+        radial-gradient(circle at 76% 14%, rgba(168, 128, 74, 0.1) 0%, transparent 20%);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        0 4px 16px rgba(0, 0, 0, 0.4),
+        inset 0 0 55px rgba(126, 87, 42, 0.36),
+        inset 0 0 12px rgba(92, 61, 26, 0.28);
+      border-radius: 14px;
+      border: 1px solid rgba(116, 82, 42, 0.55);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Grain de texture généré en SVG inline pour effet papier/vélin naturel */
+    .parchment-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      pointer-events: none;
+      opacity: 0.22;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Double bordure enluminée */
+    .illuminated-frame {
+      position: relative;
+      border: 2px solid rgba(123, 84, 39, 0.45);
+      border-radius: 10px;
+      box-shadow: inset 0 0 0 5px rgba(246, 235, 211, 0.35), inset 0 0 0 6px rgba(197, 155, 55, 0.35);
+    }
+
+    /* Lettrine décorative pour les pages scellées ou en lecture */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 3.35rem;
+      line-height: 0.88;
+      padding-top: 0.14rem;
+      padding-right: 0.55rem;
+      padding-bottom: 0.08rem;
+      color: var(--wax-red);
+      font-weight: 700;
+      text-shadow: 1px 1px 0 rgba(255, 248, 231, 0.75), 2px 2px 3px rgba(43, 29, 19, 0.25);
+    }
+
+    /* Sceau de cire rouge */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 28%, #b92b35 0%, #8c1c23 58%, #580e13 100%);
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.42),
+        inset 0 2px 4px rgba(255, 190, 195, 0.35),
+        inset 0 -3px 6px rgba(38, 4, 7, 0.65);
+      border: 2px solid rgba(217, 174, 74, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wax-seal:hover {
+      transform: scale(1.05) rotate(-2deg);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.5),
+        inset 0 2px 5px rgba(255, 205, 210, 0.45),
+        inset 0 -3px 6px rgba(38, 4, 7, 0.7);
+    }
+
+    /* Boutons style enluminure / cuir / parchemin */
+    .medieval-btn {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      user-select: none;
+    }
+
+    .medieval-btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-parchment {
+      background: linear-gradient(180deg, #f4e7cb 0%, #dfc493 100%);
+      color: #2c1e14;
+      border: 1px solid rgba(118, 82, 42, 0.65);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 252, 242, 0.75);
+    }
+
+    .btn-parchment:hover {
+      background: linear-gradient(180deg, #faf0da 0%, #e7cf9f 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-wax {
+      background: linear-gradient(180deg, #a5222b 0%, #78151c 100%);
+      color: #fdf3dc;
+      border: 1px solid rgba(218, 177, 81, 0.7);
+      box-shadow: 0 4px 10px rgba(66, 8, 12, 0.45), inset 0 1px 0 rgba(255, 198, 202, 0.35);
+    }
+
+    .btn-wax:hover {
+      background: linear-gradient(180deg, #b82933 0%, #891921 100%);
+      box-shadow: 0 6px 14px rgba(66, 8, 12, 0.55), inset 0 1px 0 rgba(255, 214, 218, 0.45);
+    }
+
+    .btn-forest {
+      background: linear-gradient(180deg, #32543f 0%, #1e3527 100%);
+      color: #f4ead2;
+      border: 1px solid rgba(203, 164, 72, 0.55);
+      box-shadow: 0 3px 9px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(180, 224, 196, 0.25);
+    }
+
+    .btn-forest:hover {
+      background: linear-gradient(180deg, #3c644c 0%, #254130 100%);
+    }
+
+    /* Champs d'écriture transparents sur parchemin */
+    .quill-input, .quill-textarea {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #281a10;
+      font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+    }
+
+    .quill-input::placeholder, .quill-textarea::placeholder {
+      color: rgba(105, 73, 41, 0.58);
+      font-style: italic;
+    }
+
+    .ruled-lines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 35px,
+        rgba(125, 87, 45, 0.16) 35px,
+        rgba(125, 87, 45, 0.16) 36px
+      );
+      line-height: 36px !important;
+      padding-top: 2px;
+    }
+
+    /* Animation d'apparition douce */
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-reveal {
+      animation: pageReveal 0.35s ease-out;
+    }
+
+    /* Barre de défilement personnalisée sobre */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(33, 22, 13, 0.45);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(168, 128, 74, 0.65);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(197, 155, 55, 0.85);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-900/25 selection:text-amber-950">
+  <!-- Fond d'ambiance et lueur de bougie -->
+  <div class="medieval-backdrop" aria-hidden="true"></div>
+  <div class="candle-glow" aria-hidden="true"></div>
+
+  <!-- En-tête supérieur -->
+  <header class="w-full max-w-7xl mx-auto px-3 sm:px-6 pt-4 pb-2">
+    <div class="parchment-sheet px-4 sm:px-7 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+      <!-- Titre et sous-titre -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full wax-seal flex items-center justify-center shrink-0 text-amber-100" title="Sceau du Scriptorium">
+          <!-- Icône plume & blason en SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+            <line x1="16" y1="8" x2="2" y2="22"></line>
+            <line x1="17.5" y1="15" x2="9" y2="15"></line>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display text-lg sm:text-2xl font-bold text-ink-primary tracking-wide truncate">
+            Chroniques du Parchemin
+          </h1>
+          <p id="medievalDateDisplay" class="font-serif italic text-sm sm:text-base text-ink-secondary truncate">
+            En l'an de grâce — Chargement de la date...
+          </p>
+        </div>
+      </div>
+
+      <!-- Contrôles rapides -->
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <button
+          id="soundToggleBtn"
+          type="button"
+          class="medieval-btn btn-parchment px-3 py-2 text-sm sm:text-base"
+          aria-pressed="false"
+          title="Activer ou couper les sons doux de plume et de parchemin"
+        >
+          <span id="soundIcon" class="flex items-center">
+            <!-- Icône son désactivé par défaut -->
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </span>
+          <span id="soundLabel" class="hidden sm:inline">Sons : Off</span>
+        </button>
+
+        <button
+          id="newPageBtn"
+          type="button"
+          class="medieval-btn btn-parchment px-3 sm:px-4 py-2 text-sm sm:text-base"
+          title="Ouvrir une nouvelle page vierge"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+          <span>Nouvelle page</span>
+        </button>
+
+        <button
+          id="toggleArchiveBtn"
+          type="button"
+          class="medieval-btn btn-forest px-3 sm:px-4 py-2 text-sm sm:text-base"
+          aria-expanded="true"
+          title="Afficher ou masquer les archives"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Archives</span>
+          <span id="archiveCountBadge" class="ml-0.5 px-1.5 py-0.2 text-xs rounded-full bg-amber-200/20 text-amber-100 border border-amber-300/30">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bandeau de notification / message (remplace alert/confirm) -->
+  <div id="bannerContainer" class="w-full max-w-7xl mx-auto px-3 sm:px-6 z-20">
+    <div
+      id="statusBanner"
+      class="hidden rounded-xl px-4 py-2.5 text-sm sm:text-base font-serif flex items-center justify-between gap-3 shadow-lg border transition-all"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="flex items-center gap-2.5">
+        <span id="bannerIcon" class="shrink-0"></span>
+        <span id="bannerText"></span>
+      </div>
+      <button id="closeBannerBtn" type="button" class="text-xs uppercase tracking-wider opacity-75 hover:opacity-100 px-2 py-0.5 rounded">
+        Fermer
+      </button>
+    </div>
+  </div>
+
+  <!-- Contenu principal : Feuillet de journal + Archives latérales -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+    <!-- Colonne principale : Feuillet de parchemin (7 ou 8 colonnes sur grand écran) -->
+    <section id="journalColumn" class="lg:col-span-8 w-full">
+      <article id="parchmentCard" class="parchment-sheet p-4 sm:p-7 md:p-9 page-reveal">
+        <div class="illuminated-frame p-4 sm:p-6 md:p-8 relative">
+          <!-- Enluminures décoratives aux 4 coins (SVG médiéval floral/géométrique) -->
+          <svg class="hidden sm:block w-10 h-10 text-amber-900/45 absolute top-2 left-2 pointer-events-none" viewBox="0 0 64 64" fill="none">
+            <path d="M4 36 C4 14, 14 4, 36 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M10 42 C10 19, 19 10, 42 10" stroke="#b5892e" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="3.5" fill="#8c1c23" fill-opacity="0.75"/>
+            <path d="M14 14 Q26 8 32 16 Q22 24 14 14 Z" fill="currentColor" fill-opacity="0.35"/>
+          </svg>
+          <svg class="hidden sm:block w-10 h-10 text-amber-900/45 absolute top-2 right-2 pointer-events-none rotate-90" viewBox="0 0 64 64" fill="none">
+            <path d="M4 36 C4 14, 14 4, 36 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M10 42 C10 19, 19 10, 42 10" stroke="#b5892e" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="3.5" fill="#8c1c23" fill-opacity="0.75"/>
+            <path d="M14 14 Q26 8 32 16 Q22 24 14 14 Z" fill="currentColor" fill-opacity="0.35"/>
+          </svg>
+          <svg class="hidden sm:block w-10 h-10 text-amber-900/45 absolute bottom-2 left-2 pointer-events-none -rotate-90" viewBox="0 0 64 64" fill="none">
+            <path d="M4 36 C4 14, 14 4, 36 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M10 42 C10 19, 19 10, 42 10" stroke="#b5892e" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="3.5" fill="#8c1c23" fill-opacity="0.75"/>
+            <path d="M14 14 Q26 8 32 16 Q22 24 14 14 Z" fill="currentColor" fill-opacity="0.35"/>
+          </svg>
+          <svg class="hidden sm:block w-10 h-10 text-amber-900/45 absolute bottom-2 right-2 pointer-events-none rotate-180" viewBox="0 0 64 64" fill="none">
+            <path d="M4 36 C4 14, 14 4, 36 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M10 42 C10 19, 19 10, 42 10" stroke="#b5892e" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="3.5" fill="#8c1c23" fill-opacity="0.75"/>
+            <path d="M14 14 Q26 8 32 16 Q22 24 14 14 Z" fill="currentColor" fill-opacity="0.35"/>
+          </svg>
+
+          <!-- Barre d'état de la page (brouillon / scellée / consultation) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-amber-900/20">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-serif text-ink-secondary">
+              <span id="pageStatusPill" class="px-2.5 py-0.5 rounded-full bg-amber-900/10 border border-amber-900/25 font-semibold">
+                Feuillet ouvert
+              </span>
+              <span id="entryTimestamp" class="italic"></span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="unlockSealBtn"
+                type="button"
+                class="hidden medieval-btn btn-parchment px-3 py-1 text-xs sm:text-sm"
+                title="Briser le sceau pour modifier cette page"
+              >
+                Briser le sceau
+              </button>
+            </div>
+          </div>
+
+          <!-- Sélecteur d'humeur / météo médiévale -->
+          <div class="mb-5">
+            <label class="block font-serif text-sm sm:text-base font-semibold text-ink-secondary mb-2">
+              Humeur &amp; Présages du jour :
+            </label>
+            <div id="moodSelector" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Choisir une humeur ou météo">
+              <!-- Rempli dynamiquement en JS avec icônes SVG médiévales -->
+            </div>
+          </div>
+
+          <!-- Titre de l'entrée -->
+          <div class="mb-4">
+            <label for="entryTitleInput" class="sr-only">Titre du feuillet</label>
+            <input
+              id="entryTitleInput"
+              type="text"
+              maxlength="110"
+              placeholder="Titre de la chronique (ex. : Veillée sous les étoiles, Pluie d'automne...)"
+              class="quill-input w-full font-display text-xl sm:text-2xl md:text-3xl font-bold text-ink-primary border-b-2 border-amber-900/25 focus:border-wax pb-2 transition-colors"
+            />
+          </div>
+
+          <!-- Zone d'écriture du journal -->
+          <div class="relative mb-5">
+            <label for="entryBodyTextarea" class="sr-only">Texte de votre journal intime</label>
+            <textarea
+              id="entryBodyTextarea"
+              rows="11"
+              placeholder="Posez la plume sur le parchemin et confiez vos pensées, vos songes, vos joies et vos secrets..."
+              class="quill-textarea ruled-lines w-full text-lg sm:text-xl text-ink-primary resize-y min-h-[260px] sm:min-h-[320px] pr-2"
+            ></textarea>
+
+            <!-- Aperçu calligraphié avec lettrine lorsque la page est scellée ou en lecture -->
+            <div
+              id="sealedReaderView"
+              class="hidden ruled-lines w-full min-h-[260px] sm:min-h-[320px] text-lg sm:text-xl text-ink-primary drop-cap whitespace-pre-wrap"
+            ></div>
+          </div>
+
+          <!-- Empreinte du sceau de cire (visible quand scellée) -->
+          <div id="waxSealStamp" class="hidden my-5 flex items-center justify-between gap-4 p-3.5 rounded-xl bg-amber-950/5 border border-wax/30">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full wax-seal flex items-center justify-center text-amber-100 shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2l2.6 5.4L20.5 8l-4.2 4.1 1 5.9L12 15.2 6.7 18l1-5.9L3.5 8l5.9-.6L12 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="font-display text-sm sm:text-base font-bold text-wax">
+                  Feuillet scellé à la cire
+                </p>
+                <p id="sealedMetaText" class="font-serif italic text-xs sm:text-sm text-ink-secondary">
+                  Protégé des regards indiscrets.
+                </p>
+              </div>
+            </div>
+            <span class="hidden sm:inline-block font-display text-xs tracking-widest uppercase text-wax-gold border border-wax-gold/40 px-2.5 py-1 rounded">
+              Sigillum
+            </span>
+          </div>
+
+          <!-- Pied du feuillet : compteur de mots & actions -->
+          <div class="pt-4 border-t border-amber-900/20 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-xs sm:text-sm font-serif text-ink-muted">
+              <span id="wordCountDisplay">0 mot</span>
+              <span>•</span>
+              <span id="charCountDisplay">0 caractère</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <button
+                id="saveDraftBtn"
+                type="button"
+                class="medieval-btn btn-parchment px-4 py-2 text-sm sm:text-base"
+                title="Enregistrer l'entrée dans les archives"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                  <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                  <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                <span>Enregistrer</span>
+              </button>
+
+              <button
+                id="sealPageBtn"
+                type="button"
+                class="medieval-btn btn-wax px-4 py-2 text-sm sm:text-base"
+                title="Enregistrer et sceller cette page à la cire rouge"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="7"></circle>
+                  <path d="M12 8v8"></path>
+                  <path d="M8 12h8"></path>
+                </svg>
+                <span>Sceller la page</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Colonne latérale : Archives des feuillets enregistrés (4 ou 5 colonnes) -->
+    <aside id="archiveColumn" class="lg:col-span-4 w-full">
+      <div class="parchment-sheet p-4 sm:p-6 page-reveal">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-amber-900/25">
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-ink-primary">
+              Registre des Archives
+            </h2>
+            <p class="font-serif italic text-xs sm:text-sm text-ink-secondary">
+              Vos chroniques conservées sur ce parchemin local
+            </p>
+          </div>
+          <span id="sidebarEntryCount" class="px-2.5 py-1 rounded-full text-xs font-serif font-bold bg-amber-900/15 text-ink-primary border border-amber-900/25">
+            0 page
+          </span>
+        </div>
+
+        <!-- Recherche & filtre par humeur -->
+        <div class="space-y-2.5 mb-4">
+          <div class="relative">
+            <input
+              id="archiveSearchInput"
+              type="search"
+              placeholder="Rechercher un titre, un mot, un songe..."
+              class="w-full rounded-lg bg-amber-50/55 border border-amber-900/30 px-3.5 py-2 pr-9 text-sm sm:text-base font-serif text-ink-primary placeholder:text-ink-muted/70 focus:outline-none focus:border-wax"
+            />
+            <svg class="w-4 h-4 text-ink-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select
+              id="archiveMoodFilter"
+              aria-label="Filtrer par humeur ou météo"
+              class="flex-1 rounded-lg bg-amber-50/55 border border-amber-900/30 px-3 py-1.5 text-xs sm:text-sm font-serif text-ink-primary focus:outline-none focus:border-wax"
+            >
+              <option value="all">Toutes les humeurs &amp; météos</option>
+            </select>
+
+            <button
+              id="clearFiltersBtn"
+              type="button"
+              class="hidden medieval-btn btn-parchment px-2.5 py-1.5 text-xs"
+              title="Réinitialiser les filtres"
+            >
+              Effacer
+            </button>
+          </div>
+        </div>
+
+        <!-- Liste des entrées archivées -->
+        <div id="archiveList" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
+          <!-- Rempli dynamiquement en JS -->
+        </div>
+
+        <!-- État vide -->
+        <div id="archiveEmptyState" class="hidden text-center py-8 px-3 border border-dashed border-amber-900/30 rounded-xl bg-amber-50/25">
+          <p class="font-display text-sm font-bold text-ink-secondary mb-1">
+            Aucune chronique trouvée
+          </p>
+          <p class="font-serif italic text-sm text-ink-muted">
+            Écrivez votre premier feuillet ou ajustez votre recherche.
+          </p>
+        </div>
+
+        <!-- Confirmation inline de suppression (sans confirm()) -->
+        <div id="deleteConfirmBox" class="hidden mt-4 p-3.5 rounded-xl bg-red-950/10 border border-wax/45 space-y-2.5">
+          <p class="font-serif text-sm font-semibold text-wax">
+            Voulez-vous vraiment brûler ce feuillet des archives ? Cette action est irréversible.
+          </p>
+          <div class="flex items-center justify-end gap-2">
+            <button id="cancelDeleteBtn" type="button" class="medieval-btn btn-parchment px-3 py-1 text-xs">
+              Conserver
+            </button>
+            <button id="confirmDeleteBtn" type="button" class="medieval-btn btn-wax px-3 py-1 text-xs">
+              Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Pied de page discret -->
+  <footer class="w-full max-w-7xl mx-auto px-3 sm:px-6 pb-5 pt-1 text-center">
+    <p class="font-serif italic text-xs sm:text-sm text-amber-100/70">
+      Manuscrit personnel • Sauvegarde locale automatique dans votre navigateur • Aucune donnée envoyée à l'extérieur
+    </p>
+  </footer>
+
+  <script>
+    /**
+     * Application : Chroniques du Parchemin — Journal Intime Médiéval
+     * Fonctionnalités :
+     * - Parchemin ancien stylisé avec enluminures SVG et lueur de bougie
+     * - Choix d'humeur / météo médiévale (soleil, pluie, nuages, bougie, épée/aventure, étoile)
+     * - Rédaction de titre et de texte avec compteurs et sauvegarde dans localStorage
+     * - Fonction "Sceller la page" (verrouillage avec sceau de cire + lettrine) et "Nouvelle page"
+     * - Registre d'archives avec recherche, filtre par humeur, consultation et suppression sécurisée
+     * - Effets sonores doux optionnels via Web Audio API (plume, parchemin, sceau)
+     */
+
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'chroniques_medievales_entries_v1';
+      const SOUND_PREF_KEY = 'chroniques_medievales_sound_v1';
+
+      // Catalogue des humeurs / météos médiévales avec icônes SVG nettes
+      const MOODS = [
+        {
+          id: 'soleil',
+          label: 'Soleil',
+          svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`
+        },
+        {
+          id: 'pluie',
+          label: 'Pluie',
+          svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M16 14v6"></path><path d="M8 14v6"></path><path d="M12 16v6"></path></svg>`
+        },
+        {
+          id: 'nuages',
+          label: 'Nuages',
+          svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>`
+        },
+        {
+          id: 'bougie',
+          label: 'Bougie',
+          svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h6v11H9z"></path><path d="M12 2c1.8 1.7 2.5 3.3 2.5 4.6a2.5 2.5 0 0 1-5 0C9.5 5.3 10.2 3.7 12 2z"></path></svg>`
+        },
+        {
+          id: 'aventure',
+          label: 'Épée / Aventure',
+          svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline><line x1="13" y1="19" x2="19" y2="13"></line><line x1="16" y1="16" x2="20" y2="20"></line><line x1="19" y1="21" x2="21" y2="19"></line></svg>`
+        },
+        {
+          id: 'etoile',
+          label: 'Étoile',
+          svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`
+        }
+      ];
+
+      // Moteur audio Web Audio API (doux, sans fichier externe)
+      const SoundEngine = {
+        enabled: false,
+        ctx: null,
+
+        init() {
+          try {
+            const savedPref = localStorage.getItem(SOUND_PREF_KEY);
+            this.enabled = savedPref === 'true';
+          } catch (err) {
+            this.enabled = false;
+          }
+          this.updateUI();
+        },
+
+        ensureContext() {
+          if (!this.enabled) return null;
+          if (!this.ctx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+              this.ctx = new AudioContextClass();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+
+        toggle() {
+          this.enabled = !this.enabled;
+          try {
+            localStorage.setItem(SOUND_PREF_KEY, String(this.enabled));
+          } catch (err) {
+            // Ignorer les erreurs de stockage
+          }
+          this.updateUI();
+          if (this.enabled) {
+            this.ensureContext();
+            this.playChime();
+          }
+        },
+
+        updateUI() {
+          const btn = document.getElementById('soundToggleBtn');
+          const icon = document.getElementById('soundIcon');
+          const label = document.getElementById('soundLabel');
+          if (!btn || !icon || !label) return;
+
+          btn.setAttribute('aria-pressed', String(this.enabled));
+          if (this.enabled) {
+            label.textContent = 'Sons : On';
+            icon.innerHTML = `<svg class="w-4 h-4 text-wax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+          } else {
+            label.textContent = 'Sons : Off';
+            icon.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
+          }
+        },
+
+        // Léger froissement de parchemin / plume
+        playRustle() {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          try {
+            const duration = 0.14;
+            const bufferSize = Math.floor(ctx.sampleRate * duration);
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              const env = Math.sin((i / bufferSize) * Math.PI);
+              data[i] = (Math.random() * 2 - 1) * env * 0.18;
+            }
+
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(1600, ctx.currentTime);
+            filter.Q.setValueAtTime(1.2, ctx.currentTime);
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.22, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+
+            noise.start();
+          } catch (err) {
+            // Pas d'interruption si l'audio échoue
+          }
+        },
+
+        // Tintement doux type clochette / accord chaud pour sceller ou enregistrer
+        playChime() {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          try {
+            const notes = [392.0, 587.33]; // Sol4 puis Ré5
+            notes.forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              const start = ctx.currentTime + idx * 0.08;
+              const end = start + 0.45;
+
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, start);
+
+              gain.gain.setValueAtTime(0.001, start);
+              gain.gain.linearRampToValueAtTime(0.08, start + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.0008, end);
+
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+
+              osc.start(start);
+              osc.stop(end + 0.02);
+            });
+          } catch (err) {
+            // Ignorer
+          }
+        }
+      };
+
+      // État applicatif
+      const state = {
+        entries: [],
+        activeEntryId: null,
+        currentMood: 'bougie',
+        isSealed: false,
+        searchQuery: '',
+        moodFilter: 'all',
+        pendingDeleteId: null,
+        archiveVisible: true
+      };
+
+      // Références DOM
+      const dom = {
+        medievalDateDisplay: document.getElementById('medievalDateDisplay'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        newPageBtn: document.getElementById('newPageBtn'),
+        toggleArchiveBtn: document.getElementById('toggleArchiveBtn'),
+        archiveCountBadge: document.getElementById('archiveCountBadge'),
+        sidebarEntryCount: document.getElementById('sidebarEntryCount'),
+        archiveColumn: document.getElementById('archiveColumn'),
+        journalColumn: document.getElementById('journalColumn'),
+        parchmentCard: document.getElementById('parchmentCard'),
+        moodSelector: document.getElementById('moodSelector'),
+        entryTitleInput: document.getElementById('entryTitleInput'),
+        entryBodyTextarea: document.getElementById('entryBodyTextarea'),
+        sealedReaderView: document.getElementById('sealedReaderView'),
+        waxSealStamp: document.getElementById('waxSealStamp'),
+        sealedMetaText: document.getElementById('sealedMetaText'),
+        pageStatusPill: document.getElementById('pageStatusPill'),
+        entryTimestamp: document.getElementById('entryTimestamp'),
+        unlockSealBtn: document.getElementById('unlockSealBtn'),
+        saveDraftBtn: document.getElementById('saveDraftBtn'),
+        sealPageBtn: document.getElementById('sealPageBtn'),
+        wordCountDisplay: document.getElementById('wordCountDisplay'),
+        charCountDisplay: document.getElementById('charCountDisplay'),
+        archiveSearchInput: document.getElementById('archiveSearchInput'),
+        archiveMoodFilter: document.getElementById('archiveMoodFilter'),
+        clearFiltersBtn: document.getElementById('clearFiltersBtn'),
+        archiveList: document.getElementById('archiveList'),
+        archiveEmptyState: document.getElementById('archiveEmptyState'),
+        deleteConfirmBox: document.getElementById('deleteConfirmBox'),
+        confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
+        cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
+        statusBanner: document.getElementById('statusBanner'),
+        bannerText: document.getElementById('bannerText'),
+        bannerIcon: document.getElementById('bannerIcon'),
+        closeBannerBtn: document.getElementById('closeBannerBtn')
+      };
+
+      let bannerTimeout = null;
+
+      // Affiche un message discret en haut sans bloquer l'utilisateur
+      function showBanner(message, type = 'info') {
+        if (!dom.statusBanner || !dom.bannerText) return;
+        clearTimeout(bannerTimeout);
+
+        dom.statusBanner.classList.remove(
+          'hidden',
+          'bg-amber-100',
+          'text-ink-primary',
+          'border-amber-800/35',
+          'bg-emerald-950/90',
+          'text-emerald-100',
+          'border-emerald-400/40',
+          'bg-red-950/90',
+          'text-red-100',
+          'border-red-400/40'
+        );
+
+        if (type === 'success') {
+          dom.statusBanner.classList.add('bg-emerald-950/90', 'text-emerald-100', 'border-emerald-400/40');
+          dom.bannerIcon.innerHTML = `<svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        } else if (type === 'warn') {
+          dom.statusBanner.classList.add('bg-red-950/90', 'text-red-100', 'border-red-400/40');
+          dom.bannerIcon.innerHTML = `<svg class="w-4 h-4 text-red-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+        } else {
+          dom.statusBanner.classList.add('bg-amber-100', 'text-ink-primary', 'border-amber-800/35');
+          dom.bannerIcon.innerHTML = `<svg class="w-4 h-4 text-wax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15 8l6 .9-4.5 4.3 1.1 6L12 16l-5.6 3.2 1.1-6L3 8.9 9 8l3-6z"></path></svg>`;
+        }
+
+        dom.bannerText.textContent = message;
+        bannerTimeout = setTimeout(() => {
+          dom.statusBanner.classList.add('hidden');
+        }, 4200);
+      }
+
+      // Formate une date en style chronique médiévale française
+      function formatMedievalDate(dateObj = new Date()) {
+        const jours = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+        const mois = [
+          'de Janvier', 'de Février', 'de Mars', 'd\'Avril', 'de Mai', 'de Juin',
+          'de Juillet', 'd\'Août', 'de Septembre', 'd\'Octobre', 'de Novembre', 'de Décembre'
+        ];
+        const jourSemaine = jours[dateObj.getDay()];
+        const quantieme = dateObj.getDate() === 1 ? '1er' : String(dateObj.getDate());
+        const moisNom = mois[dateObj.getMonth()];
+        const annee = dateObj.getFullYear();
+        const heure = String(dateObj.getHours()).padStart(2, '0');
+        const minute = String(dateObj.getMinutes()).padStart(2, '0');
+
+        return `${jourSemaine} ${quantieme} ${moisNom}, An ${annee} • ${heure}h${minute}`;
+      }
+
+      function formatShortDate(isoString) {
+        try {
+          const d = new Date(isoString);
+          if (Number.isNaN(d.getTime())) return 'Date inconnue';
+          return d.toLocaleDateString('fr-FR', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (err) {
+          return 'Date inconnue';
+        }
+      }
+
+      function getMoodById(moodId) {
+        return MOODS.find((m) => m.id === moodId) || MOODS[3]; // 'bougie' par défaut
+      }
+
+      // Chargement depuis localStorage avec gestion d'erreur
+      function loadEntries() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            state.entries = createStarterEntries();
+            saveEntriesToStorage();
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.entries = parsed.filter((item) => item && typeof item.id === 'string');
+          } else {
+            state.entries = [];
+          }
+        } catch (err) {
+          state.entries = [];
+          showBanner('Impossible de lire les archives locales pour le moment.', 'warn');
+        }
+      }
+
+      function saveEntriesToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.entries));
+          return true;
+        } catch (err) {
+          showBanner('Espace local saturé ou indisponible : impossible de sauvegarder.', 'warn');
+          return false;
+        }
+      }
+
+      // Quelques feuillets d'exemple accueillants au premier lancement
+      function createStarterEntries() {
+        const now = Date.now();
+        return [
+          {
+            id: 'chronique-initiale-1',
+            title: 'Première veille près du foyer',
+            mood: 'bougie',
+            body: 'Ce soir, le vent souffle doucement contre les vitraux de la tour et la flamme de la bougie danse sur le vélin.\n\nJ\'ai voulu réunir ici mes pensées les plus secrètes, les promesses d\'un voyage prochain et le calme retrouvé après une longue journée. Chaque page écrite semble apaiser le tumulte du dehors.',
+            sealed: true,
+            createdAt: new Date(now - 86400000 * 2).toISOString(),
+            updatedAt: new Date(now - 86400000 * 2).toISOString()
+          },
+          {
+            id: 'chronique-initiale-2',
+            title: 'Averse sur les toits d\'ardoise',
+            mood: 'pluie',
+            body: 'Une pluie fine accompagne le matin. L\'air sent la pierre humide, la mousse et les herbes coupées.\n\nJe note ces instants simples afin de m\'en souvenir lorsque reviendront les jours pressés.',
+            sealed: false,
+            createdAt: new Date(now - 86400000).toISOString(),
+            updatedAt: new Date(now - 86400000).toISOString()
+          }
+        ];
+      }
+
+      // Construction des boutons d'humeur et du filtre
+      function renderMoodControls() {
+        if (!dom.moodSelector) return;
+        dom.moodSelector.innerHTML = '';
+
+        MOODS.forEach((mood) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.moodId = mood.id;
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(state.currentMood === mood.id));
+          btn.className = 'mood-chip medieval-btn px-3 py-1.5 text-xs sm:text-sm';
+          btn.innerHTML = `${mood.svg}<span>${mood.label}</span>`;
+
+          btn.addEventListener('click', () => {
+            if (state.isSealed) {
+              showBanner('Cette page est scellée. Brisez le sceau pour changer son humeur.', 'info');
+              return;
+            }
+            state.currentMood = mood.id;
+            updateMoodSelectionUI();
+            SoundEngine.playRustle();
+          });
+
+          dom.moodSelector.appendChild(btn);
+        });
+
+        if (dom.archiveMoodFilter) {
+          dom.archiveMoodFilter.innerHTML = '<option value="all">Toutes les humeurs &amp; météos</option>';
+          MOODS.forEach((mood) => {
+            const opt = document.createElement('option');
+            opt.value = mood.id;
+            opt.textContent = mood.label;
+            dom.archiveMoodFilter.appendChild(opt);
+          });
+        }
+
+        updateMoodSelectionUI();
+      }
+
+      function updateMoodSelectionUI() {
+        const chips = dom.moodSelector.querySelectorAll('.mood-chip');
+        chips.forEach((chip) => {
+          const isSelected = chip.dataset.moodId === state.currentMood;
+          chip.setAttribute('aria-checked', String(isSelected));
+          chip.classList.remove('btn-parchment', 'btn-wax', 'opacity-60');
+
+          if (isSelected) {
+            chip.classList.add('btn-wax');
+          } else {
+            chip.classList.add('btn-parchment');
+            if (state.isSealed) {
+              chip.classList.add('opacity-60');
+            }
+          }
+        });
+      }
+
+      // Mise à jour des compteurs de mots et caractères
+      function updateCounters() {
+        const text = (dom.entryBodyTextarea.value || '').trim();
+        const chars = (dom.entryBodyTextarea.value || '').length;
+        const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+
+        dom.wordCountDisplay.textContent = `${words} ${words > 1 ? 'mots' : 'mot'}`;
+        dom.charCountDisplay.textContent = `${chars} ${chars > 1 ? 'caractères' : 'caractère'}`;
+      }
+
+      // Synchronise l'état visuel du feuillet (ouvert vs scellé)
+      function syncEditorLockState() {
+        dom.entryTitleInput.disabled = state.isSealed;
+        dom.entryBodyTextarea.disabled = state.isSealed;
+
+        if (state.isSealed) {
+          dom.entryBodyTextarea.classList.add('hidden');
+          dom.sealedReaderView.classList.remove('hidden');
+          dom.sealedReaderView.textContent = dom.entryBodyTextarea.value || 'Feuillet scellé sans texte.';
+          dom.waxSealStamp.classList.remove('hidden');
+          dom.unlockSealBtn.classList.remove('hidden');
+          dom.pageStatusPill.textContent = 'Scellée à la cire';
+          dom.pageStatusPill.className = 'px-2.5 py-0.5 rounded-full bg-wax/15 text-wax border border-wax/40 font-bold';
+          dom.saveDraftBtn.classList.add('opacity-60');
+          dom.sealPageBtn.classList.add('hidden');
+
+          const activeEntry = state.entries.find((e) => e.id === state.activeEntryId);
+          const dateLabel = activeEntry ? formatShortDate(activeEntry.updatedAt || activeEntry.createdAt) : formatMedievalDate();
+          dom.sealedMetaText.textContent = `Scellée le ${dateLabel} • Lecture seule`;
+        } else {
+          dom.entryBodyTextarea.classList.remove('hidden');
+          dom.sealedReaderView.classList.add('hidden');
+          dom.waxSealStamp.classList.add('hidden');
+          dom.unlockSealBtn.classList.add('hidden');
+          dom.pageStatusPill.textContent = state.activeEntryId ? 'Feuillet en cours d\'édition' : 'Nouveau feuillet';
+          dom.pageStatusPill.className = 'px-2.5 py-0.5 rounded-full bg-amber-900/10 text-ink-secondary border border-amber-900/25 font-semibold';
+          dom.saveDraftBtn.classList.remove('opacity-60');
+          dom.sealPageBtn.classList.remove('hidden');
+        }
+
+        updateMoodSelectionUI();
+      }
+
+      // Réinitialise l'éditeur pour une nouvelle page
+      function startNewPage(notify = true) {
+        state.activeEntryId = null;
+        state.currentMood = 'bougie';
+        state.isSealed = false;
+        state.pendingDeleteId = null;
+
+        dom.deleteConfirmBox.classList.add('hidden');
+        dom.entryTitleInput.value = '';
+        dom.entryBodyTextarea.value = '';
+        dom.entryTimestamp.textContent = formatMedievalDate(new Date());
+
+        syncEditorLockState();
+        updateCounters();
+        renderArchiveList();
+        animateCard();
+        SoundEngine.playRustle();
+
+        if (notify) {
+          showBanner('Un nouveau parchemin vierge s\'offre à votre plume.', 'info');
+        }
+      }
+
+      // Charge une entrée existante dans l'éditeur
+      function openEntry(entryId) {
+        const entry = state.entries.find((item) => item.id === entryId);
+        if (!entry) return;
+
+        state.activeEntryId = entry.id;
+        state.currentMood = entry.mood || 'bougie';
+        state.isSealed = Boolean(entry.sealed);
+        state.pendingDeleteId = null;
+
+        dom.deleteConfirmBox.classList.add('hidden');
+        dom.entryTitleInput.value = entry.title || '';
+        dom.entryBodyTextarea.value = entry.body || '';
+        dom.entryTimestamp.textContent = `Rédigé le ${formatShortDate(entry.createdAt)}`;
+
+        syncEditorLockState();
+        updateCounters();
+        renderArchiveList();
+        animateCard();
+        SoundEngine.playRustle();
+
+        // Sur mobile, remonter doucement vers la page de journal
+        if (window.innerWidth < 1024) {
+          dom.parchmentCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function animateCard() {
+        dom.parchmentCard.classList.remove('page-reveal');
+        void dom.parchmentCard.offsetWidth;
+        dom.parchmentCard.classList.add('page-reveal');
+      }
+
+      // Enregistre (ou met à jour) l'entrée courante
+      function saveCurrentEntry(sealAfterSave = false) {
+        if (state.isSealed && !sealAfterSave) {
+          showBanner('Cette page est scellée. Cliquez sur « Briser le sceau » pour la modifier.', 'info');
+          return null;
+        }
+
+        const rawTitle = (dom.entryTitleInput.value || '').trim();
+        const rawBody = (dom.entryBodyTextarea.value || '').trim();
+
+        if (!rawTitle && !rawBody) {
+          showBanner('Écrivez un titre ou quelques lignes avant d\'enregistrer votre feuillet.', 'warn');
+          dom.entryBodyTextarea.focus();
+          return null;
+        }
+
+        const nowIso = new Date().toISOString();
+        const finalTitle = rawTitle || `Chronique du ${new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long' })}`;
+        const finalBody = dom.entryBodyTextarea.value || '';
+
+        if (state.activeEntryId) {
+          const idx = state.entries.findIndex((e) => e.id === state.activeEntryId);
+          if (idx !== -1) {
+            state.entries[idx] = {
+              ...state.entries[idx],
+              title: finalTitle,
+              mood: state.currentMood,
+              body: finalBody,
+              sealed: sealAfterSave ? true : state.entries[idx].sealed,
+              updatedAt: nowIso
+            };
+          }
+        } else {
+          const newId = `page-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+          const newEntry = {
+            id: newId,
+            title: finalTitle,
+            mood: state.currentMood,
+            body: finalBody,
+            sealed: Boolean(sealAfterSave),
+            createdAt: nowIso,
+            updatedAt: nowIso
+          };
+          state.entries.unshift(newEntry);
+          state.activeEntryId = newId;
+        }
+
+        // Trie les entrées de la plus récente à la plus ancienne
+        state.entries.sort((a, b) => new Date(b.updatedAt || b.createdAt) - new Date(a.updatedAt || a.createdAt));
+
+        const savedOk = saveEntriesToStorage();
+        if (!savedOk) return null;
+
+        if (sealAfterSave) {
+          state.isSealed = true;
+          syncEditorLockState();
+          SoundEngine.playChime();
+          showBanner('La page a été enregistrée et scellée à la cire rouge.', 'success');
+        } else {
+          syncEditorLockState();
+          SoundEngine.playRustle();
+          showBanner('Votre feuillet a été consigné dans les archives.', 'success');
+        }
+
+        renderArchiveList();
+        return state.activeEntryId;
+      }
+
+      // Brise le sceau pour repasser en mode édition
+      function breakSeal() {
+        if (!state.activeEntryId) {
+          state.isSealed = false;
+          syncEditorLockState();
+          return;
+        }
+
+        const idx = state.entries.findIndex((e) => e.id === state.activeEntryId);
+        if (idx !== -1) {
+          state.entries[idx].sealed = false;
+          state.entries[idx].updatedAt = new Date().toISOString();
+          saveEntriesToStorage();
+        }
+
+        state.isSealed = false;
+        syncEditorLockState();
+        SoundEngine.playRustle();
+        renderArchiveList();
+        showBanner('Le sceau de cire a été brisé. Vous pouvez à nouveau modifier ce texte.', 'info');
+      }
+
+      // Demande de suppression (confirmation douce dans l'interface)
+      function requestDeleteEntry(entryId, event) {
+        if (event) event.stopPropagation();
+        state.pendingDeleteId = entryId;
+        dom.deleteConfirmBox.classList.remove('hidden');
+        dom.deleteConfirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function confirmDeleteEntry() {
+        if (!state.pendingDeleteId) return;
+        const targetId = state.pendingDeleteId;
+        state.entries = state.entries.filter((e) => e.id !== targetId);
+        saveEntriesToStorage();
+
+        state.pendingDeleteId = null;
+        dom.deleteConfirmBox.classList.add('hidden');
+
+        if (state.activeEntryId === targetId) {
+          startNewPage(false);
+        } else {
+          renderArchiveList();
+        }
+
+        SoundEngine.playRustle();
+        showBanner('Le feuillet a été retiré des archives.', 'info');
+      }
+
+      function cancelDeleteEntry() {
+        state.pendingDeleteId = null;
+        dom.deleteConfirmBox.classList.add('hidden');
+      }
+
+      // Affiche la liste filtrée des archives
+      function renderArchiveList() {
+        const total = state.entries.length;
+        dom.archiveCountBadge.textContent = String(total);
+        dom.sidebarEntryCount.textContent = `${total} ${total > 1 ? 'pages' : 'page'}`;
+
+        const q = (state.searchQuery || '').trim().toLowerCase();
+        const moodFilter = state.moodFilter || 'all';
+
+        const hasActiveFilter = Boolean(q) || moodFilter !== 'all';
+        dom.clearFiltersBtn.classList.toggle('hidden', !hasActiveFilter);
+
+        const filtered = state.entries.filter((entry) => {
+          const matchesMood = moodFilter === 'all' || entry.mood === moodFilter;
+          if (!matchesMood) return false;
+          if (!q) return true;
+
+          const haystack = `${entry.title || ''} ${entry.body || ''} ${getMoodById(entry.mood).label}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
+        dom.archiveList.innerHTML = '';
+
+        if (filtered.length === 0) {
+          dom.archiveEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        dom.archiveEmptyState.classList.add('hidden');
+
+        filtered.forEach((entry) => {
+          const mood = getMoodById(entry.mood);
+          const isSelected = entry.id === state.activeEntryId;
+          const excerpt = (entry.body || '').replace(/\s+/g, ' ').trim();
+          const shortExcerpt = excerpt.length > 88 ? `${excerpt.slice(0, 88)}…` : (excerpt || 'Feuillet sans texte');
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl p-3 border transition-all cursor-pointer ${
+            isSelected
+              ? 'bg-amber-100/85 border-wax shadow-md'
+              : 'bg-amber-50/45 border-amber-900/20 hover:bg-amber-50/80 hover:border-amber-900/40'
+          }`;
+
+          card.addEventListener('click', () => openEntry(entry.id));
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-start justify-between gap-2 mb-1';
+
+          const titleWrap = document.createElement('div');
+          titleWrap.className = 'flex items-center gap-1.5 min-w-0';
+
+          const moodBadge = document.createElement('span');
+          moodBadge.className = 'inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-900/10 text-ink-primary shrink-0';
+          moodBadge.title = mood.label;
+          moodBadge.innerHTML = mood.svg;
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'font-display text-sm font-bold text-ink-primary truncate';
+          titleEl.textContent = entry.title || 'Sans titre';
+
+          titleWrap.appendChild(moodBadge);
+          titleWrap.appendChild(titleEl);
+
+          const rightControls = document.createElement('div');
+          rightControls.className = 'flex items-center gap-1.5 shrink-0';
+
+          if (entry.sealed) {
+            const sealTag = document.createElement('span');
+            sealTag.className = 'px-1.5 py-0.5 text-[10px] font-display uppercase tracking-wider rounded bg-wax text-amber-50';
+            sealTag.textContent = 'Scellée';
+            rightControls.appendChild(sealTag);
+          }
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'p-1 rounded hover:bg-red-900/15 text-ink-muted hover:text-wax transition-colors';
+          delBtn.title = 'Supprimer ce feuillet';
+          delBtn.setAttribute('aria-label', `Supprimer ${entry.title || 'ce feuillet'}`);
+          delBtn.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`;
+          delBtn.addEventListener('click', (ev) => requestDeleteEntry(entry.id, ev));
+
+          rightControls.appendChild(delBtn);
+          topRow.appendChild(titleWrap);
+          topRow.appendChild(rightControls);
+
+          const excerptEl = document.createElement('p');
+          excerptEl.className = 'font-serif text-xs sm:text-sm text-ink-secondary line-clamp-2 mb-1.5';
+          excerptEl.textContent = shortExcerpt;
+
+          const metaEl = document.createElement('div');
+          metaEl.className = 'flex items-center justify-between text-[11px] font-serif italic text-ink-muted';
+          metaEl.innerHTML = `<span>${mood.label}</span><span>${formatShortDate(entry.updatedAt || entry.createdAt)}</span>`;
+
+          card.appendChild(topRow);
+          card.appendChild(excerptEl);
+          card.appendChild(metaEl);
+
+          dom.archiveList.appendChild(card);
+        });
+      }
+
+      // Bascule l'affichage de la colonne d'archives
+      function toggleArchivePanel() {
+        state.archiveVisible = !state.archiveVisible;
+        dom.toggleArchiveBtn.setAttribute('aria-expanded', String(state.archiveVisible));
+
+        if (state.archiveVisible) {
+          dom.archiveColumn.classList.remove('hidden');
+          dom.journalColumn.classList.remove('lg:col-span-12');
+          dom.journalColumn.classList.add('lg:col-span-8');
+        } else {
+          dom.archiveColumn.classList.add('hidden');
+          dom.journalColumn.classList.remove('lg:col-span-8');
+          dom.journalColumn.classList.add('lg:col-span-12');
+        }
+        SoundEngine.playRustle();
+      }
+
+      // Raccourcis clavier pratiques (Ctrl/Cmd + S pour enregistrer)
+      function bindEvents() {
+        dom.soundToggleBtn.addEventListener('click', () => SoundEngine.toggle());
+        dom.newPageBtn.addEventListener('click', () => startNewPage(true));
+        dom.toggleArchiveBtn.addEventListener('click', toggleArchivePanel);
+
+        dom.saveDraftBtn.addEventListener('click', () => saveCurrentEntry(false));
+        dom.sealPageBtn.addEventListener('click', () => saveCurrentEntry(true));
+        dom.unlockSealBtn.addEventListener('click', breakSeal);
+
+        dom.entryBodyTextarea.addEventListener('input', () => {
+          updateCounters();
+        });
+
+        // Léger bruit de plume occasionnel lors de la frappe
+        let lastTypingSound = 0;
+        dom.entryBodyTextarea.addEventListener('keydown', (e) => {
+          if (e.key.length === 1) {
+            const now = Date.now();
+            if (now - lastTypingSound > 260) {
+              lastTypingSound = now;
+              SoundEngine.playRustle();
+            }
+          }
+        });
+
+        dom.archiveSearchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value || '';
+          renderArchiveList();
+        });
+
+        dom.archiveMoodFilter.addEventListener('change', (e) => {
+          state.moodFilter = e.target.value || 'all';
+          renderArchiveList();
+        });
+
+        dom.clearFiltersBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          state.moodFilter = 'all';
+          dom.archiveSearchInput.value = '';
+          dom.archiveMoodFilter.value = 'all';
+          renderArchiveList();
+        });
+
+        dom.confirmDeleteBtn.addEventListener('click', confirmDeleteEntry);
+        dom.cancelDeleteBtn.addEventListener('click', cancelDeleteEntry);
+
+        dom.closeBannerBtn.addEventListener('click', () => {
+          dom.statusBanner.classList.add('hidden');
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            saveCurrentEntry(false);
+          }
+        });
+
+        // Actualise l'horloge médiévale toutes les minutes
+        setInterval(() => {
+          if (!state.activeEntryId && !state.isSealed) {
+            dom.entryTimestamp.textContent = formatMedievalDate(new Date());
+          }
+        }, 60000);
+      }
+
+      // Initialisation au chargement de la page
+      function init() {
+        dom.medievalDateDisplay.textContent = formatMedievalDate(new Date());
+        dom.entryTimestamp.textContent = formatMedievalDate(new Date());
+
+        SoundEngine.init();
+        loadEntries();
+        renderMoodControls();
+        bindEvents();
+
+        if (state.entries.length > 0) {
+          openEntry(state.entries[0].id);
+        } else {
+          startNewPage(false);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
