@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+  <!-- Configuration de l'encodage et du viewport responsive -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codex Antiquus — Scriptorium &amp; Traitement de Texte Antique</title>
+
+  <!-- Chargement de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Polices Google Fonts adaptées à l'esthétique antique et éditoriale -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            cinzel: ['Cinzel', 'Georgia', 'serif'],
+            cormorant: ['Cormorant Garamond', 'Georgia', 'serif'],
+            garamond: ['EB Garamond', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       VARIABLES & THÈMES D'ANTIQUITÉ (BRONZE, PIERRE, PAPIER, CIRE, MARBRE)
+       ===================================================================== */
+    :root {
+      --bg-atelier: #14100d;
+      --bg-atelier-glow: #281d14;
+      --bronze-light: #d9a76a;
+      --bronze-mid: #9c6b35;
+      --bronze-dark: #4f3317;
+      --stone-border: rgba(217, 167, 106, 0.28);
+      --text-ui: #f5ebd6;
+      --text-ui-muted: #c2b092;
+    }
+
+    body {
+      background-color: var(--bg-atelier);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(156, 107, 53, 0.16), transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(110, 28, 58, 0.12), transparent 45%),
+        linear-gradient(180deg, #16110e 0%, #0f0c09 100%);
+      color: var(--text-ui);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Boutons de commande style bronze / laiton patiné */
+    .bronze-btn {
+      background: linear-gradient(180deg, #3a291a 0%, #241910 100%);
+      border: 1px solid rgba(217, 167, 106, 0.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 224, 178, 0.16),
+        0 2px 5px rgba(0, 0, 0, 0.45);
+      color: #f3e4c8;
+      transition: all 0.16s ease;
+    }
+
+    .bronze-btn:hover {
+      background: linear-gradient(180deg, #4b3522 0%, #2e2015 100%);
+      border-color: rgba(235, 192, 132, 0.65);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 232, 196, 0.25),
+        0 4px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .bronze-btn:active,
+    .bronze-btn.is-active {
+      background: linear-gradient(180deg, #6e481e 0%, #462c11 100%);
+      border-color: #f0be75;
+      color: #fff5df;
+      box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(240, 190, 117, 0.3);
+      transform: translateY(0);
+    }
+
+    .bronze-select {
+      background: linear-gradient(180deg, #332417 0%, #1f150d 100%);
+      border: 1px solid rgba(217, 167, 106, 0.38);
+      color: #f5ebd6;
+      box-shadow: inset 0 1px 0 rgba(255, 224, 178, 0.12);
+    }
+
+    .bronze-select:focus {
+      outline: none;
+      border-color: #eab972;
+      box-shadow: 0 0 0 2px rgba(234, 185, 114, 0.22);
+    }
+
+    .bronze-select option {
+      background-color: #1e150e;
+      color: #f5ebd6;
+    }
+
+    /* =====================================================================
+       SURFACES DE SUPPORTS ANTIQUES (PAPYRUS, CIRE, VÉLIN, MARBRE)
+       ===================================================================== */
+    .surface-sheet {
+      position: relative;
+      transition: background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      overflow: hidden;
+    }
+
+    /* 1. Rouleau de Papyrus (fibres horizontales/verticales + teinte dorée ocre) */
+    .surface-papyrus {
+      background-color: #e6cfa0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(120, 86, 36, 0.06) 0px,
+          rgba(120, 86, 36, 0.06) 2px,
+          transparent 2px,
+          transparent 7px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(145, 105, 45, 0.045) 0px,
+          rgba(145, 105, 45, 0.045) 1px,
+          transparent 1px,
+          transparent 11px
+        ),
+        radial-gradient(circle at 20% 15%, rgba(255, 244, 214, 0.45), transparent 55%),
+        radial-gradient(circle at 85% 85%, rgba(133, 89, 32, 0.22), transparent 60%);
+      color: #24190c;
+      border: 1px solid #b38c4d;
+      box-shadow:
+        inset 0 0 45px rgba(112, 74, 24, 0.24),
+        0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 2. Tablette de Cire (cire sombre foncée + bordure en bois/bronze) */
+    .surface-wax {
+      background-color: #231d19;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(64, 53, 45, 0.45), rgba(18, 14, 12, 0.85) 85%),
+        repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 5px
+        );
+      color: #f3dfc1;
+      border: 6px solid #4a3219;
+      box-shadow:
+        inset 0 0 38px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 1px rgba(217, 167, 106, 0.25),
+        0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    /* 3. Vélin / Parchemin (ivoire chaud souple et lumineux) */
+    .surface-vellum {
+      background-color: #f6efe0;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 253, 248, 0.85), transparent 50%),
+        radial-gradient(circle at 90% 90%, rgba(196, 174, 134, 0.22), transparent 60%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(160, 140, 105, 0.03) 0px,
+          rgba(160, 140, 105, 0.03) 1px,
+          transparent 1px,
+          transparent 9px
+        );
+      color: #1e1812;
+      border: 1px solid #cbb998;
+      box-shadow:
+        inset 0 0 32px rgba(152, 126, 86, 0.14),
+        0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* 4. Stèle de Marbre (marbre blanc/gris veiné avec relief gravé) */
+    .surface-marble {
+      background-color: #e4e2dd;
+      background-image:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+        linear-gradient(215deg, rgba(110, 112, 116, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 75% 25%, rgba(130, 132, 136, 0.14), transparent 55%),
+        repeating-linear-gradient(
+          -28deg,
+          rgba(95, 98, 102, 0.06) 0px,
+          rgba(95, 98, 102, 0.06) 1.5px,
+          transparent 1.5px,
+          transparent 18px
+        );
+      color: #222326;
+      border: 1px solid #b5b3ad;
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.7),
+        inset 0 -3px 10px rgba(70, 72, 76, 0.22),
+        0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    /* =====================================================================
+       STYLES D'ÉCRITURE ANTIQUES (PRESETS DE POLICE / STYLE)
+       ===================================================================== */
+    .preset-capitale {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.09em;
+    }
+
+    .preset-unciale {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+
+    .preset-stylus {
+      font-family: 'EB Garamond', Georgia, serif;
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Effet de gravure sur pierre/marbre lorsqu'on applique le gras ("Gravé") */
+    .surface-marble .editor-canvas strong,
+    .surface-marble .editor-canvas b {
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.75),
+        0 -1px 1px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Effet de sillon sur cire */
+    .surface-wax .editor-canvas {
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Zone éditable principale */
+    .editor-canvas {
+      min-height: 410px;
+      outline: none;
+      line-height: 1.75;
+      font-size: 1.22rem;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* Placeholder élégant lorsque le document est vide */
+    .editor-canvas:empty::before {
+      content: attr(data-placeholder);
+      opacity: 0.45;
+      font-style: italic;
+      pointer-events: none;
+    }
+
+    /* Personnalisation discrète de la scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #140f0b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4e351c;
+      border-radius: 9999px;
+      border: 2px solid #140f0b;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #75502a;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mx-auto{margin-left:auto;margin-right:auto}.mb-4{margin-bottom:1rem}.mr-1{margin-right:0.25rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.flex{display:flex}.hidden{display:none}.h-12{height:3rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-7{height:1.75rem}.w-12{width:3rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-full{width:100%}.w-px{width:1px}.max-w-6xl{max-width:72rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200\/40{border-color:rgb(253 230 138 / 0.4)}.border-amber-200\/50{border-color:rgb(253 230 138 / 0.5)}.border-amber-400\/40{border-color:rgb(251 191 36 / 0.4)}.border-amber-500\/20{border-color:rgb(245 158 11 / 0.2)}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-amber-900\/50{background-color:rgb(120 53 15 / 0.5)}.bg-amber-950\/80{background-color:rgb(69 26 3 / 0.8)}.bg-rose-800\/80{background-color:rgb(159 18 57 / 0.8)}.bg-stone-800{--tw-bg-opacity:1;background-color:rgb(41 37 36 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.pb-3{padding-bottom:0.75rem}.pt-2\.5{padding-top:0.625rem}.text-center{text-align:center}.font-cinzel{font-family:Cinzel, Georgia, serif}.font-cormorant{font-family:Cormorant Garamond, Georgia, serif}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-amber-100\/70{color:rgb(254 243 199 / 0.7)}.text-amber-100\/80{color:rgb(254 243 199 / 0.8)}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-200\/60{color:rgb(253 230 138 / 0.6)}.text-amber-200\/80{color:rgb(253 230 138 / 0.8)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-300\/75{color:rgb(252 211 77 / 0.75)}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-65{opacity:0.65}.selection\:bg-amber-700\/40 *::selection{background-color:rgb(180 83 9 / 0.4)}.selection\:text-amber-100 *::selection{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.selection\:bg-amber-700\/40::selection{background-color:rgb(180 83 9 / 0.4)}.selection\:text-amber-100::selection{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-700:hover{--tw-bg-opacity:1;background-color:rgb(68 64 60 / var(--tw-bg-opacity, 1))}.hover\:text-rose-100:hover{--tw-text-opacity:1;color:rgb(255 228 230 / var(--tw-text-opacity, 1))}.focus\:underline:focus{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2{gap:0.5rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-6{gap:1.5rem}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}.sm\:px-12{padding-left:3rem;padding-right:3rem}.sm\:px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-11{padding-top:2.75rem;padding-bottom:2.75rem}.sm\:py-2{padding-top:0.5rem;padding-bottom:0.5rem}.sm\:py-7{padding-top:1.75rem;padding-bottom:1.75rem}.sm\:text-right{text-align:right}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}}@media (min-width: 1024px){.lg\:block{display:block}}</style></head>
+
+<body class="antialiased selection:bg-amber-700/40 selection:text-amber-100">
+  <!-- Conteneur principal responsive -->
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7 flex flex-col gap-4 sm:gap-5">
+
+    <!-- ===================================================================
+         EN-TÊTE DU SCRIPTORIUM ANTIQUE
+         =================================================================== -->
+    <header class="rounded-2xl px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3" style="
+        background: linear-gradient(180deg, rgba(44, 30, 18, 0.92) 0%, rgba(25, 17, 10, 0.95) 100%);
+        border: 1px solid rgba(217, 167, 106, 0.35);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 224, 178, 0.14);
+      ">
+      <div class="flex items-center gap-3.5">
+        <!-- Emblème SVG de rouleau et stylet -->
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="
+            background: linear-gradient(135deg, #5c3d1e 0%, #2a1b0d 100%);
+            border: 1px solid rgba(235, 192, 132, 0.5);
+            box-shadow: inset 0 1px 2px rgba(255, 232, 196, 0.25);
+          ">
+          <svg class="w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 4h11a3 3 0 0 1 3 3v1" stroke-linecap="round"></path>
+            <path d="M5 20h11a3 3 0 0 0 3-3v-1" stroke-linecap="round"></path>
+            <rect x="3" y="3" width="4" height="18" rx="2" fill="rgba(217,167,106,0.18)"></rect>
+            <path d="M10 9h6M10 13h5M10 17h4" stroke-linecap="round"></path>
+            <path d="M19 10l2-2-2-2-6 6v2h2l4-4z" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-cinzel text-xl sm:text-2xl font-bold tracking-wider text-amber-200">
+              CODEX ANTIQUUS
+            </h1>
+            <span class="text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-900/50 text-amber-300 border border-amber-500/30">
+              Scriptorium Antique
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-100/70 mt-0.5">
+            Atelier de rédaction sur papyrus, cire gravée, vélin et marbre antique
+          </p>
+        </div>
+      </div>
+
+      <!-- Sélecteur de surface du document -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <label for="surfaceSelect" class="text-xs uppercase tracking-wider text-amber-200/80 font-semibold">
+          Support :
+        </label>
+        <select id="surfaceSelect" aria-label="Choisir la surface du document antique" class="bronze-select rounded-xl px-3.5 py-2 text-sm font-medium cursor-pointer">
+          <option value="papyrus">📜 Rouleau de Papyrus</option>
+          <option value="wax">🕯️ Tablette de Cire</option>
+          <option value="vellum">🪶 Vélin / Parchemin</option>
+          <option value="marble">🏛️ Stèle de Marbre</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         BARRE D'OUTILS EN BRONZE & PIERRE
+         =================================================================== -->
+    <section aria-label="Barre d'outils de mise en forme antique" class="rounded-2xl p-3 sm:p-4 flex flex-col gap-3" style="
+        background: linear-gradient(180deg, rgba(38, 26, 16, 0.94) 0%, rgba(22, 15, 9, 0.96) 100%);
+        border: 1px solid rgba(217, 167, 106, 0.34);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 224, 178, 0.12);
+      ">
+      <!-- Ligne 1 : Gravure/Gras, Cursive/Italique, Soulignement, Alignement, Style de police -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Groupe 1 : Mise en forme du trait -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button type="button" id="btnBold" data-cmd="bold" title="Gras / Gravé (Ctrl+B)" class="bronze-btn rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer is-active">
+            <span class="font-cinzel font-extrabold">G</span>
+            <span>Gravé</span>
+          </button>
+
+          <button type="button" id="btnItalic" data-cmd="italic" title="Italique / Cursive (Ctrl+I)" class="bronze-btn rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
+            <span class="font-cormorant italic text-base leading-none">I</span>
+            <span>Cursive</span>
+          </button>
+
+          <button type="button" id="btnUnderline" data-cmd="underline" title="Souligné (Ctrl+U)" class="bronze-btn rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
+            <span class="underline underline-offset-4">S</span>
+            <span>Souligné</span>
+          </button>
+        </div>
+
+        <!-- Séparateur vertical sur grands écrans -->
+        <div class="hidden lg:block h-7 w-px bg-amber-500/20"></div>
+
+        <!-- Groupe 2 : Alignement du texte -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Alignement du texte">
+          <button type="button" data-align="justifyLeft" title="Aligner à gauche" class="bronze-btn align-btn rounded-xl p-2 sm:px-2.5 sm:py-2 text-xs flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h12M3 18h16" stroke-linecap="round"></path>
+            </svg>
+            <span class="hidden sm:inline">Gauche</span>
+          </button>
+
+          <button type="button" data-align="justifyCenter" title="Centrer" class="bronze-btn align-btn rounded-xl p-2 sm:px-2.5 sm:py-2 text-xs flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M6 12h12M4 18h16" stroke-linecap="round"></path>
+            </svg>
+            <span class="hidden sm:inline">Centre</span>
+          </button>
+
+          <button type="button" data-align="justifyRight" title="Aligner à droite" class="bronze-btn align-btn rounded-xl p-2 sm:px-2.5 sm:py-2 text-xs flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M9 12h12M5 18h16" stroke-linecap="round"></path>
+            </svg>
+            <span class="hidden sm:inline">Droite</span>
+          </button>
+
+          <button type="button" data-align="justifyFull" title="Justifier" class="bronze-btn align-btn rounded-xl p-2 sm:px-2.5 sm:py-2 text-xs flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"></path>
+            </svg>
+            <span class="hidden sm:inline">Justifié</span>
+          </button>
+        </div>
+
+        <!-- Groupe 3 : Préréglages de police / style antique -->
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <label for="fontPresetSelect" class="text-xs uppercase tracking-wider text-amber-200/80 font-semibold shrink-0">
+            Style :
+          </label>
+          <select id="fontPresetSelect" aria-label="Style d'écriture antique" class="bronze-select rounded-xl px-3 py-2 text-xs sm:text-sm font-medium w-full sm:w-auto cursor-pointer">
+            <option value="capitale">Capitale Romaine</option>
+            <option value="unciale">Unciale de Papyrus</option>
+            <option value="stylus">Stylet sur Cire</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Ligne 2 : Encres & Pigments antiques + Actions d'export et réinitialisation -->
+      <div class="pt-2.5 border-t border-amber-500/20 flex flex-wrap items-center justify-between gap-3">
+        <!-- Palette d'encres et pigments -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs uppercase tracking-wider text-amber-200/80 font-semibold mr-1">
+            Encres &amp; Pigments :
+          </span>
+
+          <button type="button" data-color="#5a1432" title="Pourpre de Tyr" class="ink-btn bronze-btn rounded-xl px-2.5 py-1.5 text-xs font-medium flex items-center gap-2 cursor-pointer is-active">
+            <span class="w-3.5 h-3.5 rounded-full border border-amber-200/40 shrink-0" style="background-color: #5a1432;"></span>
+            <span>Pourpre de Tyr</span>
+          </button>
+
+          <button type="button" data-color="#b52418" title="Rouge Cinabre" class="ink-btn bronze-btn rounded-xl px-2.5 py-1.5 text-xs font-medium flex items-center gap-2 cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full border border-amber-200/40 shrink-0" style="background-color: #b52418;"></span>
+            <span>Rouge Cinabre</span>
+          </button>
+
+          <button type="button" data-color="#1b1815" title="Encre au Carbone" class="ink-btn bronze-btn rounded-xl px-2.5 py-1.5 text-xs font-medium flex items-center gap-2 cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full border border-amber-200/40 shrink-0" style="background-color: #1b1815;"></span>
+            <span>Encre Carbone</span>
+          </button>
+
+          <button type="button" data-color="#b8841c" title="Feuille d'Or" class="ink-btn bronze-btn rounded-xl px-2.5 py-1.5 text-xs font-medium flex items-center gap-2 cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full border border-amber-200/50 shrink-0" style="background: linear-gradient(135deg, #f3cb69, #a67212);"></span>
+            <span>Feuille d'Or</span>
+          </button>
+        </div>
+
+        <!-- Actions d'exportation et d'effacement -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnExportTxt" title="Télécharger le texte brut (.txt)" class="bronze-btn rounded-xl px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+            <span>⬇</span>
+            <span>Exporter .TXT</span>
+          </button>
+
+          <button type="button" id="btnExportHtml" title="Télécharger le document complet (.html)" class="bronze-btn rounded-xl px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+            <span>⬇</span>
+            <span>Exporter .HTML</span>
+          </button>
+
+          <button type="button" id="btnClear" title="Effacer ou réinitialiser le manuscrit" class="bronze-btn rounded-xl px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 text-rose-200 hover:text-rose-100 cursor-pointer">
+            <span>✕</span>
+            <span>Effacer</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bandeau d'information / notification discrète (remplace alert/confirm) -->
+    <div id="statusBanner" role="status" aria-live="polite" class="rounded-xl px-4 py-2.5 text-xs sm:text-sm flex items-center justify-between gap-3 bg-amber-950/80 border border-amber-400/40 text-amber-100 hidden">
+      <span id="statusMessage">Pigment sélectionné : Pourpre de Tyr.</span>
+      <div id="confirmActions" class="hidden items-center gap-2">
+        <button type="button" id="btnConfirmClear" class="px-3 py-1 rounded-lg bg-rose-800/80 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">
+          Confirmer l'effacement
+        </button>
+        <button type="button" id="btnCancelClear" class="px-3 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-100 text-xs font-medium cursor-pointer">
+          Annuler
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         ZONE DE MANUSCRIT / SURFACE ANTIQUE ÉDITABLE
+         =================================================================== -->
+    <main class="w-full">
+      <div id="surfaceContainer" class="surface-sheet rounded-2xl sm:rounded-3xl surface-papyrus">
+        <!-- Enveloppe d'espacement du parchemin / de la stèle -->
+        <div class="px-5 sm:px-12 py-7 sm:py-11">
+          <!-- Titre du manuscrit éditable -->
+          <div class="mb-4 pb-3 border-b border-current/15 flex flex-wrap items-center justify-between gap-2">
+            <input type="text" id="docTitleInput" value="Annales de la Villa d'Aurelius" aria-label="Titre du manuscrit antique" class="bg-transparent font-cinzel text-lg sm:text-2xl font-bold tracking-wider w-full sm:w-auto flex-1 focus:outline-none focus:underline decoration-current/40 underline-offset-4">
+            <span id="surfaceBadge" class="text-[11px] uppercase tracking-[0.2em] opacity-65 font-semibold">Rouleau de Papyrus</span>
+          </div>
+
+          <!-- Zone de rédaction principale -->
+          <div id="editor" contenteditable="true" spellcheck="false" data-placeholder="Posez votre stylet ou votre calame ici pour rédiger votre chronique antique..." class="editor-canvas preset-capitale" style="color: rgb(90, 20, 50);"><p>AVE SCRIPTOR,</p><p>En ce jour propice sous le ciel d'Italie, les scribes du scriptorium préparent l'encre noire au carbone et le pourpre précieux de Tyr. Chaque mot gravé dans la pierre ou tracé sur le papyrus traverse les saisons pour porter mémoire de nos œuvres.</p><p>Sélectionnez un passage de ce texte pour lui appliquer la <strong>gravure</strong>, la <em>cursive</em>, une <u>enluminure soulignée</u> ou un pigment antique.</p></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         PIED DE PAGE : COMPTEUR DE MOTS & CARACTÈRES + RACCORCIS
+         =================================================================== -->
+    <footer class="rounded-2xl px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-amber-100/80" style="
+        background: linear-gradient(180deg, rgba(34, 23, 14, 0.92) 0%, rgba(18, 12, 7, 0.96) 100%);
+        border: 1px solid rgba(217, 167, 106, 0.28);
+      ">
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+        <div>
+          <span class="text-amber-300/75 uppercase tracking-wider text-xs mr-1.5">Mots :</span>
+          <strong id="wordCount" class="font-semibold text-amber-100">65</strong>
+        </div>
+        <div>
+          <span class="text-amber-300/75 uppercase tracking-wider text-xs mr-1.5">Caractères :</span>
+          <strong id="charCount" class="font-semibold text-amber-100">385</strong>
+        </div>
+        <div>
+          <span class="text-amber-300/75 uppercase tracking-wider text-xs mr-1.5">Sans espaces :</span>
+          <strong id="charNoSpaceCount" class="font-semibold text-amber-100">323</strong>
+        </div>
+      </div>
+
+      <div class="text-xs text-amber-200/60 text-center sm:text-right">
+        Codex Antiquus • Raccourcis : Ctrl+B (Gravé), Ctrl+I (Cursive), Ctrl+U (Souligné)
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       LOGIQUE INTERACTIVE (CONTENTEDITABLE, SELECTION, EXPORT, COMPTEURS)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Références aux éléments principaux du DOM
+      const editor = document.getElementById('editor');
+      const docTitleInput = document.getElementById('docTitleInput');
+      const surfaceSelect = document.getElementById('surfaceSelect');
+      const surfaceContainer = document.getElementById('surfaceContainer');
+      const surfaceBadge = document.getElementById('surfaceBadge');
+      const fontPresetSelect = document.getElementById('fontPresetSelect');
+
+      const wordCountEl = document.getElementById('wordCount');
+      const charCountEl = document.getElementById('charCount');
+      const charNoSpaceCountEl = document.getElementById('charNoSpaceCount');
+
+      const statusBanner = document.getElementById('statusBanner');
+      const statusMessage = document.getElementById('statusMessage');
+      const confirmActions = document.getElementById('confirmActions');
+      const btnConfirmClear = document.getElementById('btnConfirmClear');
+      const btnCancelClear = document.getElementById('btnCancelClear');
+
+      const btnExportTxt = document.getElementById('btnExportTxt');
+      const btnExportHtml = document.getElementById('btnExportHtml');
+      const btnClear = document.getElementById('btnClear');
+
+      // Mémorisation de la dernière sélection dans l'éditeur afin de pouvoir
+      // appliquer une couleur d'encre même si le clic sur un bouton fait perdre le focus
+      let savedRange = null;
+      let bannerTimeoutId = null;
+
+      // Dictionnaire des surfaces disponibles
+      const SURFACE_CONFIG = {
+        papyrus: {
+          className: 'surface-papyrus',
+          label: 'Rouleau de Papyrus',
+          defaultInk: '#24190c',
+        },
+        wax: {
+          className: 'surface-wax',
+          label: 'Tablette de Cire',
+          defaultInk: '#f5dfb8',
+        },
+        vellum: {
+          className: 'surface-vellum',
+          label: 'Vélin / Parchemin',
+          defaultInk: '#1e1812',
+        },
+        marble: {
+          className: 'surface-marble',
+          label: 'Stèle de Marbre',
+          defaultInk: '#222326',
+        },
+      };
+
+      // Dictionnaire des styles d'écriture antiques
+      const PRESET_CLASSES = ['preset-capitale', 'preset-unciale', 'preset-stylus'];
+
+      /**
+       * Affiche un message d'état non bloquant (sans alert()).
+       * @param {string} message Texte à afficher
+       * @param {boolean} requireConfirm Affiche ou non les boutons Confirmer / Annuler
+       */
+      function showBanner(message, requireConfirm = false) {
+        if (bannerTimeoutId) {
+          clearTimeout(bannerTimeoutId);
+          bannerTimeoutId = null;
+        }
+        statusMessage.textContent = message;
+        confirmActions.classList.toggle('hidden', !requireConfirm);
+        confirmActions.classList.toggle('flex', requireConfirm);
+        statusBanner.classList.remove('hidden');
+
+        if (!requireConfirm) {
+          bannerTimeoutId = setTimeout(() => {
+            statusBanner.classList.add('hidden');
+          }, 3400);
+        }
+      }
+
+      /**
+       * Masque le bandeau d'état.
+       */
+      function hideBanner() {
+        statusBanner.classList.add('hidden');
+        confirmActions.classList.add('hidden');
+        confirmActions.classList.remove('flex');
+      }
+
+      /**
+       * Sauvegarde la plage de sélection courante si elle se trouve dans l'éditeur.
+       */
+      function saveSelection() {
+        try {
+          const selection = window.getSelection();
+          if (!selection || selection.rangeCount === 0) return;
+          const range = selection.getRangeAt(0);
+          if (editor.contains(range.commonAncestorContainer)) {
+            savedRange = range.cloneRange();
+          }
+        } catch (err) {
+          // Ignorer si aucune sélection valide n'est disponible
+        }
+      }
+
+      /**
+       * Restaure la sélection sauvegardée avant d'exécuter une commande de formatage.
+       */
+      function restoreSelection() {
+        editor.focus();
+        if (!savedRange) return;
+        try {
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(savedRange);
+        } catch (err) {
+          // Repli gracieux si le nœud a changé
+        }
+      }
+
+      /**
+       * Met à jour l'état visuel des boutons de formatage (gras, italique, souligné).
+       */
+      function refreshToolbarStates() {
+        const commands = ['bold', 'italic', 'underline'];
+        commands.forEach((cmd) => {
+          const btn = document.querySelector(`[data-cmd="${cmd}"]`);
+          if (!btn) return;
+          let active = false;
+          try {
+            active = document.queryCommandState(cmd);
+          } catch (e) {
+            active = false;
+          }
+          btn.classList.toggle('is-active', Boolean(active));
+        });
+      }
+
+      /**
+       * Calcule et affiche le nombre de mots et de caractères.
+       */
+      function updateCounters() {
+        try {
+          const rawText = editor.innerText || '';
+          const normalized = rawText.replace(/\u00A0/g, ' ').trim();
+          const words = normalized ? normalized.split(/\s+/).filter(Boolean) : [];
+          const totalChars = rawText.replace(/\n/g, '').length;
+          const charsNoSpace = rawText.replace(/\s+/g, '').length;
+
+          wordCountEl.textContent = String(words.length);
+          charCountEl.textContent = String(totalChars);
+          charNoSpaceCountEl.textContent = String(charsNoSpace);
+        } catch (err) {
+          wordCountEl.textContent = '0';
+          charCountEl.textContent = '0';
+          charNoSpaceCountEl.textContent = '0';
+        }
+      }
+
+      /**
+       * Exécute une commande d'édition riche (bold, italic, underline, alignement, couleur).
+       * @param {string} command Nom de la commande execCommand
+       * @param {string|null} value Valeur optionnelle
+       */
+      function applyFormatCommand(command, value = null) {
+        try {
+          restoreSelection();
+          document.execCommand('styleWithCSS', false, true);
+          document.execCommand(command, false, value);
+          saveSelection();
+          refreshToolbarStates();
+          updateCounters();
+        } catch (err) {
+          showBanner('Impossible d’appliquer cette mise en forme sur la sélection courante.');
+        }
+      }
+
+      /**
+       * Change le support / surface du document antique.
+       * @param {string} surfaceKey Clé de surface ('papyrus', 'wax', 'vellum', 'marble')
+       */
+      function changeSurface(surfaceKey) {
+        const config = SURFACE_CONFIG[surfaceKey] || SURFACE_CONFIG.papyrus;
+        Object.values(SURFACE_CONFIG).forEach((item) => {
+          surfaceContainer.classList.remove(item.className);
+        });
+        surfaceContainer.classList.add(config.className);
+        surfaceBadge.textContent = config.label;
+
+        // Adapte la couleur d'encre par défaut si l'utilisateur n'a pas encore défini de couleur explicite
+        if (!editor.style.color) {
+          editor.style.color = config.defaultInk;
+        } else if (surfaceKey === 'wax' && editor.style.color === 'rgb(36, 25, 12)') {
+          editor.style.color = config.defaultInk;
+        } else if (surfaceKey !== 'wax' && editor.style.color === 'rgb(245, 223, 184)') {
+          editor.style.color = config.defaultInk;
+        }
+
+        showBanner(`Support changé : ${config.label}.`);
+      }
+
+      /**
+       * Change le style typographique antique de la zone d'écriture.
+       * @param {string} presetKey 'capitale' | 'unciale' | 'stylus'
+       */
+      function changeFontPreset(presetKey) {
+        PRESET_CLASSES.forEach((cls) => editor.classList.remove(cls));
+        if (presetKey === 'unciale') {
+          editor.classList.add('preset-unciale');
+        } else if (presetKey === 'stylus') {
+          editor.classList.add('preset-stylus');
+        } else {
+          editor.classList.add('preset-capitale');
+        }
+      }
+
+      /**
+       * Déclenche le téléchargement d'un fichier généré côté client.
+       * @param {string} filename Nom du fichier
+       * @param {string} content Contenu du fichier
+       * @param {string} mimeType Type MIME
+       */
+      function downloadFile(filename, content, mimeType) {
+        try {
+          const blob = new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (err) {
+          showBanner('Échec de la génération du fichier à télécharger.');
+        }
+      }
+
+      /**
+       * Nettoie le nom de fichier à partir du titre du document.
+       */
+      function getSafeSlug() {
+        const raw = (docTitleInput.value || 'manuscrit-antique').trim().toLowerCase();
+        const cleaned = raw
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        return cleaned || 'manuscrit-antique';
+      }
+
+      /**
+       * Exporte le manuscrit au format texte brut (.txt).
+       */
+      function exportAsTxt() {
+        const title = (docTitleInput.value || 'Manuscrit Antique').trim();
+        const bodyText = (editor.innerText || '').trim();
+        const output = `${title}\n${'='.repeat(title.length)}\n\n${bodyText}\n`;
+        downloadFile(`${getSafeSlug()}.txt`, output, 'text/plain;charset=utf-8');
+        showBanner('Manuscrit exporté au format .TXT.');
+      }
+
+      /**
+       * Exporte le manuscrit complet au format page HTML autonome (.html).
+       */
+      function exportAsHtml() {
+        const title = (docTitleInput.value || 'Manuscrit Antique').trim();
+        const surfaceName = surfaceBadge.textContent || 'Support Antique';
+        const presetName = fontPresetSelect.options[fontPresetSelect.selectedIndex]?.text || 'Style Antique';
+        const contentHtml = editor.innerHTML;
+
+        const safeTitle = title
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+
+        const htmlDoc = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${safeTitle}</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #1b140e;
+      color: #261b10;
+      font-family: 'Georgia', serif;
+      display: flex;
+      justify-content: center;
+    }
+    .scroll-sheet {
+      max-width: 820px;
+      width: 100%;
+      background: #efe0be;
+      border: 1px solid #b89456;
+      border-radius: 16px;
+      padding: 42px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+      line-height: 1.75;
+      font-size: 1.18rem;
+    }
+    .meta {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.7;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(38,27,16,0.2);
+      padding-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-size: 1.8rem;
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+  <article class="scroll-sheet">
+    <div class="meta">Codex Antiquus • ${surfaceName} • ${presetName}</div>
+    <h1>${safeTitle}</h1>
+    <div>${contentHtml}</div>
+  </article>
+</body>
+</html>`;
+
+        downloadFile(`${getSafeSlug()}.html`, htmlDoc, 'text/html;charset=utf-8');
+        showBanner('Manuscrit exporté au format .HTML.');
+      }
+
+      // =====================================================================
+      // ÉCOUTEURS D'ÉVÉNEMENTS
+      // =====================================================================
+
+      // Boutons Gras / Italique / Souligné
+      document.querySelectorAll('[data-cmd]').forEach((btn) => {
+        btn.addEventListener('mousedown', (e) => {
+          // Empêche de perdre la sélection active dans l'éditeur
+          e.preventDefault();
+        });
+        btn.addEventListener('click', () => {
+          const cmd = btn.getAttribute('data-cmd');
+          applyFormatCommand(cmd);
+        });
+      });
+
+      // Boutons d'alignement du texte
+      document.querySelectorAll('[data-align]').forEach((btn) => {
+        btn.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+        });
+        btn.addEventListener('click', () => {
+          const alignCmd = btn.getAttribute('data-align');
+          applyFormatCommand(alignCmd);
+
+          // Mise en surbrillance visuelle du bouton d'alignement actif
+          document.querySelectorAll('.align-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+        });
+      });
+
+      // Boutons d'encres et pigments antiques
+      document.querySelectorAll('.ink-btn').forEach((btn) => {
+        btn.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+        });
+        btn.addEventListener('click', () => {
+          const color = btn.getAttribute('data-color');
+          const inkLabel = btn.textContent.trim();
+          const selection = window.getSelection();
+
+          // Si du texte est sélectionné, on colore la sélection ; sinon on applique à l'éditeur
+          if (selection && !selection.isCollapsed && editor.contains(selection.anchorNode)) {
+            applyFormatCommand('foreColor', color);
+          } else {
+            editor.style.color = color;
+          }
+
+          document.querySelectorAll('.ink-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          showBanner(`Pigment sélectionné : ${inkLabel}.`);
+        });
+      });
+
+      // Changement de surface
+      surfaceSelect.addEventListener('change', (e) => {
+        changeSurface(e.target.value);
+      });
+
+      // Changement de préréglage typographique
+      fontPresetSelect.addEventListener('change', (e) => {
+        changeFontPreset(e.target.value);
+        const label = fontPresetSelect.options[fontPresetSelect.selectedIndex]?.text || '';
+        showBanner(`Style d'écriture : ${label}.`);
+      });
+
+      // Export .TXT et .HTML
+      btnExportTxt.addEventListener('click', exportAsTxt);
+      btnExportHtml.addEventListener('click', exportAsHtml);
+
+      // Demande de confirmation d'effacement (sans confirm())
+      btnClear.addEventListener('click', () => {
+        showBanner('Voulez-vous vraiment effacer tout le contenu du manuscrit ?', true);
+      });
+
+      btnConfirmClear.addEventListener('click', () => {
+        editor.innerHTML = '';
+        savedRange = null;
+        updateCounters();
+        refreshToolbarStates();
+        hideBanner();
+        showBanner('Le manuscrit a été effacé. Vous pouvez écrire à nouveau.');
+        editor.focus();
+      });
+
+      btnCancelClear.addEventListener('click', () => {
+        hideBanner();
+      });
+
+      // Suivi de la sélection et des modifications dans l'éditeur
+      editor.addEventListener('input', () => {
+        saveSelection();
+        updateCounters();
+        refreshToolbarStates();
+      });
+
+      editor.addEventListener('keyup', () => {
+        saveSelection();
+        updateCounters();
+        refreshToolbarStates();
+      });
+
+      editor.addEventListener('mouseup', () => {
+        saveSelection();
+        refreshToolbarStates();
+      });
+
+      editor.addEventListener('touchend', () => {
+        saveSelection();
+        refreshToolbarStates();
+      });
+
+      document.addEventListener('selectionchange', () => {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode)) {
+          saveSelection();
+          refreshToolbarStates();
+        }
+      });
+
+      // Initialisation au chargement de la page
+      changeSurface(surfaceSelect.value);
+      changeFontPreset(fontPresetSelect.value);
+      updateCounters();
+      refreshToolbarStates();
+    })();
+  </script>
+
+</body></html>
